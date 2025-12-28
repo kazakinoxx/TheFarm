@@ -1,0 +1,224 @@
+animations {
+  id: "idle_down"
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-1-column-1.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-1-column-2.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-1-column-3.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-1-column-4.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-1-column-5.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-1-column-6.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "idle_up"
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-3-column-1.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-3-column-2.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-3-column-3.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-3-column-4.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-3-column-5.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-3-column-6.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "idle_right"
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-2-column-1.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-2-column-2.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-2-column-3.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-2-column-4.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-2-column-5.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-2-column-6.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "run_down"
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-4-column-1.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-4-column-2.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-4-column-3.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-4-column-4.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-4-column-5.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-4-column-6.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "run_up"
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-6-column-1.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-6-column-2.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-6-column-3.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-6-column-4.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-6-column-5.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-6-column-6.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "run_right"
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-5-column-1.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-5-column-2.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-5-column-3.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-5-column-4.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-5-column-5.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-5-column-6.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "attack_down"
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-7-column-1.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-7-column-2.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-7-column-3.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-7-column-4.png"
+  }
+  fps: 20
+}
+animations {
+  id: "attack_right"
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-8-column-1.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-8-column-2.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-8-column-3.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-8-column-4.png"
+  }
+  fps: 20
+}
+animations {
+  id: "attack_up"
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-9-column-1.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-9-column-2.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-9-column-3.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-9-column-4.png"
+  }
+  fps: 20
+}
+animations {
+  id: "dead"
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-10-column-1.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-10-column-2.png"
+  }
+  images {
+    image: "/assets/images/player/PineTools.com_files/row-10-column-3.png"
+  }
+  fps: 3
+}
+animations {
+  id: "damage_down"
+  images {
+    image: "/assets/images/player/PineTools.com_files/damage_down.png"
+  }
+  playback: PLAYBACK_NONE
+  fps: 1
+}
+animations {
+  id: "damage_right"
+  images {
+    image: "/assets/images/player/PineTools.com_files/damage_right.png"
+  }
+  playback: PLAYBACK_NONE
+  fps: 1
+}
+animations {
+  id: "damage_up"
+  images {
+    image: "/assets/images/player/PineTools.com_files/damage_up.png"
+  }
+  playback: PLAYBACK_NONE
+  fps: 1
+}
+extrude_borders: 2

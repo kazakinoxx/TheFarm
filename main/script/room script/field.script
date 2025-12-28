@@ -1,0 +1,107 @@
+local m = require "main.script.module"
+
+-- Table to store enemy instances
+local enemies = {}
+
+-- Function to create an enemy and store its ID
+local function spawn_enemy()
+	local enemy_instance = factory.create("/factory#enemy",vmath.vector3(math.random(100,250),math.random(50,200),0.3))
+	--table.insert(enemies, enemy_instance)
+	--m.save_enemy(enemy_instance)
+end
+
+local function spawn_enemy2()
+	local enemy_instance = factory.create("/factory#enemy2",vmath.vector3(math.random(100,250),math.random(50,200),0.3))
+	--table.insert(enemies, enemy_instance)
+end
+
+local function check_enemies()
+	for i = #enemies, 1, -1 do
+		if not go.exists(enemies[i]) then
+			-- If enemy no longer exists, remove it from the table
+			table.remove(enemies, i)
+			
+		end
+	end
+end
+
+
+function init(self)
+	print(m.field_cleared)
+	self.level1 = true
+	m.n_en = 0
+	self.spawn = 1
+	if not m.field_cleared then
+		sound.play("gui#battle")
+	end
+end
+
+function final(self)
+
+end 
+
+function update(self, dt)
+	if m.coins >= 3 then
+		msg.post("/gui#text", "text",{text = "press the E for special (x3 coins) "})
+	end
+	if m.field_cleared == false then
+		
+		if self.level1 then
+			if self.spawn >0 then
+			
+				msg.post("/gui#text", "text",{text = "press the arrows to shoot"})
+				
+			
+				spawn_enemy()
+				spawn_enemy()
+				spawn_enemy()
+				
+				self.spawn= self.spawn -1
+			end
+		
+			--print(#m.enemies)
+			
+			if  m.is_clear() then
+				msg.post("/gui#text", "hide")
+				self.level1 = false
+				m.field_cleared = true
+				sound.stop("gui#battle")
+			end
+		end
+
+		
+	end
+end
+
+function fixed_update(self, dt)
+	-- This function is called if 'Fixed Update Frequency' is enabled in the Engine section of game.project
+	-- Can be coupled with fixed updates of the physics simulation if 'Use Fixed Timestep' is enabled in
+	-- Physics section of game.project
+	-- Add update code here
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function on_message(self, message_id, message, sender)
+	-- Add message-handling code here
+	-- Learn more: https://defold.com/manuals/message-passing/
+	-- Remove this function if not needed
+end
+
+function on_input(self, action_id, action)
+	-- Add input-handling code here. The game object this script is attached to
+	-- must have acquired input focus:
+	--
+	--    msg.post(".", "acquire_input_focus")
+	--
+	-- All mapped input bindings will be received. Mouse and touch input will
+	-- be received regardless of where on the screen it happened.
+	-- Learn more: https://defold.com/manuals/input/
+	-- Remove this function if not needed
+end
+
+function on_reload(self)
+	-- Add reload-handling code here
+	-- Learn more: https://defold.com/manuals/hot-reload/
+	-- Remove this function if not needed
+end

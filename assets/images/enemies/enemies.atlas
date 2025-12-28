@@ -1,0 +1,177 @@
+animations {
+  id: "enemy0"
+  images {
+    image: "/assets/images/enemies/imageonline/00.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/10.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/20.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/30.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/40.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/50.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/60.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/70.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 15
+}
+animations {
+  id: "enemy1"
+  images {
+    image: "/assets/images/enemies/imageonline/21.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/31.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/41.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/51.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/61.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/71.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/01.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/11.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 15
+}
+animations {
+  id: "enemy2"
+  images {
+    image: "/assets/images/enemies/imageonline/22.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/02.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/12.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/32.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/42.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/52.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/62.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/72.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 15
+}
+animations {
+  id: "enemy3"
+  images {
+    image: "/assets/images/enemies/imageonline/33.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/03.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/13.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/23.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/43.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/53.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/63.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/73.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 20
+}
+animations {
+  id: "enemy3Idle"
+  images {
+    image: "/assets/images/enemies/imageonline/03.png"
+  }
+  playback: PLAYBACK_NONE
+  fps: 20
+}
+animations {
+  id: "dead"
+  images {
+    image: "/assets/images/enemies/imageonline/Dark VFX 2 (48x64)1.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/Dark VFX 2 (48x64)2.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/Dark VFX 2 (48x64)3.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/Dark VFX 2 (48x64)4.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/Dark VFX 2 (48x64)5.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/Dark VFX 2 (48x64)6.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/Dark VFX 2 (48x64)7.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/Dark VFX 2 (48x64)8.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/Dark VFX 2 (48x64)9.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/Dark VFX 2 (48x64)10.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/Dark VFX 2 (48x64)11.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/Dark VFX 2 (48x64)12.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/Dark VFX 2 (48x64)13.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/Dark VFX 2 (48x64)14.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/Dark VFX 2 (48x64)15.png"
+  }
+  images {
+    image: "/assets/images/enemies/imageonline/Dark VFX 2 (48x64)16.png"
+  }
+  playback: PLAYBACK_NONE
+}
+extrude_borders: 2

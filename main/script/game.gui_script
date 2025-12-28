@@ -1,0 +1,55 @@
+local m = require "main.script.module"
+
+function init(self)
+	
+	self.hearts = 3
+	self.coins = m.coins
+end
+
+function final(self)
+	-- Add finalization code here
+	-- Learn more: https://defold.com/manuals/script/
+	-- Remove this function if not needed
+end
+
+function update(self, dt)
+	gui.set_text(gui.get_node("x"), m.coins)
+	
+end
+
+function on_message(self, message_id, message, sender)
+	
+	if message_id == hash("hearts")then
+		self.hearts = message.h
+		if self.hearts == 3 then
+			gui.set_enabled(gui.get_node("heart3"), true)
+			gui.set_enabled(gui.get_node("heart2"), true)
+			gui.set_enabled(gui.get_node("heart1"), true)
+		elseif self.hearts == 2 then
+			
+			gui.set_enabled(gui.get_node("heart3"), false)
+		elseif self.hearts ==1 then 
+			gui.set_enabled(gui.get_node("heart2"), false)
+		elseif self.hearts ==0 then 
+			gui.set_enabled(gui.get_node("heart1"), false)
+		end
+	end
+end
+
+function on_input(self, action_id, action)
+	-- Add input-handling code here. The game object this script is attached to
+	-- must have acquired input focus:
+	--
+	--    msg.post(".", "acquire_input_focus")
+	--
+	-- All mapped input bindings will be received. Mouse and touch input will
+	-- be received regardless of where on the screen it happened.
+	-- Learn more: https://defold.com/manuals/input/
+	-- Remove this function if not needed
+end
+
+function on_reload(self)
+	-- Add reload-handling code here
+	-- Learn more: https://defold.com/manuals/hot-reload/
+	-- Remove this function if not needed
+end

@@ -1,0 +1,262 @@
+
+local m = require "main.script.module"
+
+function init(self)
+	
+	msg.post(".", "start_main_menu")
+	msg.post("gui#game", "disable")
+	msg.post("gui#game_over", "disable")
+	
+
+	--msg.post("proxy#start", "load")
+	self.state = "menu_run"
+	
+	
+end
+
+
+function on_message(self, message_id, message, sender)
+
+	if message_id == hash("start_main_menu") then
+	
+
+		-- Enable both the Main Menu and the Menu Panel Background
+		msg.post("gui#main_menu", "enable")
+		msg.post("gui#pause", "disable")
+		
+		
+	elseif message_id == hash("start_game") then
+		
+		msg.post("proxy#start", "load")
+		msg.post("gui#main_menu", "disable")
+		
+		msg.post("gui#game", "enable")
+		msg.post("/cam","player")
+		
+	elseif message_id == hash("pause_menu") then
+		if message.p == true then
+			msg.post("gui#pause", "enable")
+			msg.post("proxy#"..m.current_collection, "set_time_step", { factor = 0, mode = 1})
+		else
+			msg.post("gui#pause", "disable")
+			msg.post("proxy#"..m.current_collection, "set_time_step", { factor = 1, mode = 1})
+		end
+	elseif message_id == hash("game_over") then
+		msg.post("gui#game_over", "enable")
+		
+	elseif message_id == hash("restart") then
+		msg.post("gui#game_over", "disable")
+		msg.post("proxy#"..m.current_collection, "unload")
+		msg.post("gui#game", "hearts",{h=3})
+		m.collection_positions = {}
+		
+		
+		msg.post("proxy#start", "load")
+		
+		m.current_collection = "start"
+		
+		
+	end
+	if message_id == hash("save_position") then
+		-- Save the player's position when switching collections
+		local collection_name = m.current_collection
+		local player_position = message.position
+		m.save_position(collection_name, player_position)
+	
+	elseif message_id == hash("proxy_loaded") and  sender == msg.url("proxy#start")  then
+		m.current_collection = "start"
+		msg.post(sender, "enable")
+		msg.post("proxy#start", "acquire_input_focus")
+		
+		
+		--print("startarea loaded")
+		-- Get the saved position for the welcome area
+		
+		-- Set the player's position after the collection is loaded
+--		go.set_position(saved_position, "start_area:/player")  -- Assuming "player" is the game object ID
+		
+		
+	elseif message_id == hash("proxy_loaded") and sender == msg.url("proxy#welcome") then
+		--print("welcomeare loaded")
+		m.current_collection = "welcome"
+		
+		
+		msg.post(sender, "enable")
+		
+		
+
+	elseif message_id == hash("proxy_loaded") and sender == msg.url("proxy#field") then
+		--print("welcomeare loaded")
+		m.current_collection = "field"
+		
+		msg.post(sender, "enable")
+		
+
+	elseif message_id == hash("proxy_loaded") and sender == msg.url("proxy#passage") then
+		--print("welcomeare loaded")
+		m.current_collection = "passage"
+		
+		
+		msg.post(sender, "enable")
+			
+		
+	elseif message_id == hash("proxy_loaded") and sender == msg.url("proxy#garden") then
+		--print("welcomeare loaded")
+		m.current_collection = "garden"
+		
+		msg.post(sender, "enable")
+		
+		
+	elseif message_id == hash("proxy_loaded") and sender == msg.url("proxy#chest_room") then
+		--print("welcomeare loaded")
+		m.current_collection = "chest_room"
+		msg.post(sender, "enable")
+		
+
+	elseif message_id == hash("proxy_loaded") and sender == msg.url("proxy#cow_room") then
+		--print("welcomeare loaded")
+		m.current_collection = "cow_room"
+		msg.post(sender, "enable")
+	
+
+	elseif message_id == hash("proxy_loaded") and sender == msg.url("proxy#sheep_room") then
+		--print("welcomeare loaded")
+		m.current_collection = "sheep_room"
+		msg.post(sender, "enable")
+		
+		
+	elseif message_id == hash("proxy_loaded") and sender == msg.url("proxy#house") then
+		--print("welcomeare loaded")
+		m.current_collection = "house"
+		msg.post(sender, "enable")
+		
+
+	elseif message_id == hash("proxy_loaded") and sender == msg.url("proxy#garden2") then
+		--print("welcomeare loaded")
+		m.current_collection = "garden2"
+		msg.post(sender, "enable")
+		
+
+	elseif message_id == hash("proxy_loaded") and sender == msg.url("proxy#goat_room") then
+		--print("welcomeare loaded")
+		m.current_collection = "goat_room"
+		msg.post(sender, "enable")
+		
+		
+	elseif message_id == hash("proxy_loaded") and sender == msg.url("proxy#tool_room") then
+		--print("welcomeare loaded")
+		m.current_collection = "tool_room"
+		msg.post(sender, "enable")
+			
+		
+	elseif message_id == hash("proxy_loaded") and sender == msg.url("proxy#boss") then
+		--print("welcomeare loaded")
+		m.current_collection = "boss"
+		msg.post(sender, "enable")
+			
+	
+	end
+	
+	if message_id == hash("welcome_enter")then  
+		--print("startarea unloaded")
+		
+		msg.post("proxy#start", "unload")
+		msg.post("proxy#welcome", "load")
+	
+	elseif message_id == hash("field_enter")then  
+		--print("startarea unloaded")
+		msg.post("proxy#field", "load")
+		msg.post("proxy#welcome", "unload")
+	elseif message_id == hash("passage_enter")then  
+		--print("startarea unloaded")
+		msg.post("proxy#passage", "load")
+		msg.post("proxy#welcome", "unload")
+	elseif message_id == hash("garden_enter")then  
+		--print("startarea unloaded")
+		msg.post("proxy#garden", "load")
+		msg.post("proxy#welcome", "unload")
+		
+	elseif message_id == hash("chest_room_enter")then  
+		--print("startarea unloaded")
+		msg.post("proxy#chest_room", "load")
+		msg.post("proxy#field", "unload")
+	elseif message_id == hash("cow_room_enter")then  
+		--print("startarea unloaded")
+		msg.post("proxy#cow_room", "load")
+		msg.post("proxy#passage", "unload")
+	elseif message_id == hash("sheep_room_enter")then  
+		--print("startarea unloaded")
+		msg.post("proxy#sheep_room", "load")
+		msg.post("proxy#passage", "unload")
+
+	elseif message_id == hash("house_enter")then  
+		--print("startarea unloaded")
+		msg.post("proxy#house", "load")
+		msg.post("proxy#garden", "unload")
+	elseif message_id == hash("garden2_enter")then  
+		--print("startarea unloaded")
+		msg.post("proxy#garden2", "load")
+		msg.post("proxy#house", "unload")
+	elseif message_id == hash("goat_room_enter")then  
+		--print("startarea unloaded")
+		msg.post("proxy#goat_room", "load")
+		msg.post("proxy#garden2", "unload")
+		
+	elseif message_id == hash("tool_room_enter")then  
+		--print("startarea unloaded")
+		msg.post("proxy#tool_room", "load")
+		msg.post("proxy#garden2", "unload")
+
+	elseif message_id == hash("boss_enter")then  
+		--print("startarea unloaded")
+		msg.post("proxy#boss", "load")
+		msg.post("proxy#garden2", "unload")
+	
+	end
+
+	if message_id == hash("start_area_return")then  
+		msg.post("proxy#start", "load")
+		msg.post("proxy#welcome", "unload")
+	elseif message_id == hash("welcomef_return")then 
+		msg.post("proxy#welcome", "load")
+		msg.post("proxy#field", "unload")
+	elseif message_id == hash("welcomep_return")then 
+		msg.post("proxy#welcome", "load")
+		msg.post("proxy#passage", "unload")
+	elseif message_id == hash("welcomeg_return")then 
+		msg.post("proxy#welcome", "load")
+		msg.post("proxy#garden", "unload")
+	elseif message_id == hash("field_return")then 
+		msg.post("proxy#field", "load")
+		msg.post("proxy#chest_room", "unload")
+	elseif message_id == hash("passagec_return")then 
+		msg.post("proxy#passage", "load")
+		msg.post("proxy#cow_room", "unload")
+	elseif message_id == hash("passages_return")then 
+		msg.post("proxy#passage", "load")
+		msg.post("proxy#sheep_room", "unload")
+	elseif message_id == hash("garden_return")then 
+		msg.post("proxy#garden", "load")
+		msg.post("proxy#house", "unload")
+	elseif message_id == hash("house_return")then 
+		msg.post("proxy#house", "load")
+		msg.post("proxy#garden2", "unload")
+	elseif message_id == hash("garden2g_return")then 
+		msg.post("proxy#garden2", "load")
+		msg.post("proxy#goat_room", "unload")
+	elseif message_id == hash("garden2t_return")then 
+		msg.post("proxy#garden2", "load")
+		msg.post("proxy#tool_room", "unload")
+	end
+	
+end
+
+function on_input(self, action_id, action)
+	
+end
+
+function on_reload(self)
+	-- Add reload-handling code here
+	-- Learn more: https://defold.com/manuals/hot-reload/
+	-- Remove this function if not needed
+end

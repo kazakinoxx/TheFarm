@@ -1,0 +1,75 @@
+script: "/main/script/game.gui_script"
+fonts {
+  name: "always_on_top"
+  font: "/builtins/fonts/debug/always_on_top.font"
+}
+textures {
+  name: "gui"
+  texture: "/assets/images/player/gui/gui.atlas"
+}
+nodes {
+  position {
+    x: 80.0
+    y: 333.0
+  }
+  type: TYPE_BOX
+  texture: "gui/heart"
+  id: "heart3"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 24.0
+    y: 333.0
+  }
+  type: TYPE_BOX
+  texture: "gui/heart"
+  id: "heart1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 52.0
+    y: 333.0
+  }
+  type: TYPE_BOX
+  texture: "gui/heart"
+  id: "heart2"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 618.0
+    y: 336.0
+  }
+  type: TYPE_BOX
+  texture: "gui/coin"
+  id: "coin"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 593.0
+    y: 335.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.8
+    y: 0.8
+    z: 0.2
+  }
+  type: TYPE_TEXT
+  text: "x"
+  font: "always_on_top"
+  id: "x"
+  inherit_alpha: true
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

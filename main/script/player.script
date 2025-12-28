@@ -1,0 +1,539 @@
+local ud = 0
+local lr = 0
+
+local frame_count = 0
+local cow_sheep = false
+local house = false
+local tool = false
+local goat = false
+local pause_menu = false
+
+local last_direction = "down"
+local attack = false
+
+
+local m = require "main.script.module"
+
+
+-- Don't allow the same sound to be played within "gate_time" interval.
+local gate_time = 0.3
+
+
+
+
+function on_message(self, message_id, message, sender)
+	
+end
+
+
+local function rotate(dir)
+	if dir == vmath.vector3(0, 1, 0) then
+		-- Up (no rotation, identity quaternion)
+		return vmath.quat_rotation_z(0)
+	elseif dir == vmath.vector3(0, -1, 0) then
+		-- Down (180 degrees around Z-axis)
+		return vmath.quat_rotation_z(math.pi)
+	elseif dir == vmath.vector3(-1, 0, 0) then
+		-- Left (90 degrees around Z-axis)
+		return vmath.quat_rotation_z(math.pi / 2)
+	elseif dir == vmath.vector3(1, 0, 0) then
+		-- Right (-90 degrees around Z-axis)
+		return vmath.quat_rotation_z(-math.pi / 2)
+	end
+end
+
+
+function init(self)
+
+	
+	--print("player", go.get_position())
+	msg.post("#", "acquire_input_focus")
+	--print("test")
+
+	-- activate camera attached to the player collection
+	-- this will send camera updates to the render script
+	msg.post("main:/cam#camera", "acquire_input_focus")
+	
+	msg.post("@render:", "use_camera_projection")
+	
+	self.anim = nil
+	
+	self.health = 3
+
+	self.direction = vmath.vector3()
+	self.speed = 75
+	self.sounds = {}
+
+	local collection_name = m.current_collection
+	
+	  -- Assume this is the initial collection
+	local saved_position = m.get_position(collection_name)
+
+
+	if saved_position then
+		-- If a position is saved, use it
+		go.set_position(saved_position)
+	else
+		-- No saved position, use the default position set in the collection
+		-- The player will stay at the default position already defined in the collection
+		local default_position = go.get_position()
+		m.save_position(collection_name, default_position)  -- Save the default position
+	end
+--	gui.set_enabled(gui.get_node("gui_script"), false)
+	self.pos = go.get_world_position()
+	self.look_at = self.pos
+	self.shake = 0
+	self.coins = 0
+end
+
+local function play_animation(self,anim)
+	-- only play animations which are not already playing
+	if self.anim ~= anim then
+		-- tell the sprite to play the animation
+		sprite.play_flipbook("#sprite", anim)
+
+
+		self.anim = anim
+	end
+end
+
+
+
+
+
+function on_input(self, action_id, action)
+
+	if action_id == hash("esc") and action.pressed then
+		pause_menu = not pause_menu
+		msg.post("main:/script#main", "pause_menu",{p = pause_menu})
+		
+		
+	end
+	
+
+	--update position
+	if attack == false then
+	
+		if action_id == hash("d") then
+			lr = 1
+			
+			last_direction = "right"
+			self.direction.x = 1
+			msg.post(".", "play_gated_sound", { soundcomponent = "footstep", gain = 1.0 })
+		elseif action_id == hash("a") then
+			lr =-1
+			--self.speed.x = -50
+			last_direction = "left"
+			self.direction.x = -1
+		elseif action_id == hash("w") then
+			ud = 1
+			--self.speed.y = 50
+			last_direction = "up"
+			self.direction.y = 1
+		elseif action_id == hash("s") then
+			ud = -1
+			--self.speed.y = -50
+			last_direction = "down"
+			self.direction.y = -1
+		end
+	end	
+	if action_id == hash("up") then
+		local dir = vmath.vector3(0,1,0)
+		if action.pressed then
+			last_direction = "up"
+			timer.delay(0.2, false, function ()
+				factory.create("#bullet",go.get_position(),rotate(dir),{direction = dir})
+			end)
+			attack = true
+		elseif action.released then
+			attack = false
+		end
+	elseif action_id == hash("down") then
+		local dir = vmath.vector3(0,-1,0)
+		if action.pressed then
+			last_direction = "down"
+			timer.delay(0.2, false, function ()
+				factory.create("#bullet",go.get_position(),rotate(dir),{direction = dir})
+			end)
+			attack = true
+		elseif action.released then
+			attack = false
+		end
+	elseif action_id == hash("left") then
+		last_direction = "left"
+		local dir = vmath.vector3(-1,0,0)
+		if action.pressed then
+			timer.delay(0.2, false, function ()
+				factory.create("#bullet",go.get_position(),rotate(dir),{direction = dir})
+			end)
+			attack = true
+		elseif action.released then
+			attack = false
+		end
+	elseif action_id == hash("right") then
+		last_direction = "right"
+		local dir = vmath.vector3(1,0,0)
+		if action.pressed then
+			timer.delay(0.2, false, function ()
+				factory.create("#bullet",go.get_position(),rotate(dir),{direction = dir})
+			end)
+			attack = true
+		elseif action.released then
+			attack = false
+		end
+	elseif action_id == hash("e") then
+		local dir = vmath.vector3()
+		if last_direction == "right" then dir = vmath.vector3(1,0,0)
+		elseif last_direction == "left" then dir = vmath.vector3(-1,0,0)
+		elseif last_direction == "up" then dir = vmath.vector3(0,1,0)
+		elseif last_direction == "down" then dir = vmath.vector3(0,-1,0)
+		end
+		if action.pressed  and m.coins >= 3 then
+			timer.delay(0.2, false, function ()
+				factory.create("#special",go.get_position(),rotate(dir),{direction = dir})
+			end)
+			attack = true
+			m.coins = m.coins-3
+		elseif action.released then
+			print("test")
+			attack = false
+		end		
+		
+	end
+
+	
+	
+	
+end
+
+local function update_animations(self)
+	if self.health >0 then
+		if ud == 0 and lr == -1 then
+			sprite.set_hflip("player#sprite", true)
+			play_animation(self,hash("run_right"))
+		elseif ud == 0 and lr == 1 then
+			sprite.set_hflip("player#sprite", false)
+			play_animation(self,hash("run_right"))
+		elseif ud == 1 and lr == 0 then
+			play_animation(self,hash("run_up"))
+		elseif ud == -1 and lr == 0 then
+			play_animation(self,hash("run_down"))
+		elseif ud == 0 and lr == 0  then 
+			if attack == false then
+				if last_direction == "down" then
+					play_animation(self, hash("idle_down"))
+				elseif last_direction == "up" then
+					play_animation(self, hash("idle_up"))
+				elseif last_direction == "left" then
+					sprite.set_hflip("player#sprite", true)
+					play_animation(self, hash("idle_right"))
+				elseif last_direction == "right" then
+					sprite.set_hflip("player#sprite", false)
+					play_animation(self, hash("idle_right"))
+				end
+			else 
+				if last_direction == "down" then
+					play_animation(self, hash("attack_down"))
+					
+				elseif last_direction == "up" then
+					play_animation(self, hash("attack_up"))
+				elseif last_direction == "left" then
+					sprite.set_hflip("player#sprite", true)
+					play_animation(self, hash("attack_right"))
+				elseif last_direction == "right" then
+					sprite.set_hflip("player#sprite", false)
+					play_animation(self, hash("attack_right"))
+				end
+			end
+		end
+	end
+end
+
+function fixed_update(self, dt)
+	-- apply gravity
+	-- pprint("update")
+	update_animations(self)
+	lr = 0
+	ud = 0
+
+	frame_count = frame_count +1
+
+end
+
+function update(self, dt)
+	for k,_ in pairs(self.sounds) do
+		self.sounds[k] = self.sounds[k] - dt
+		if self.sounds[k] < 0 then
+			self.sounds[k] = nil
+		end
+	end
+	
+	if self.shake > 0 then
+		go.set_position(self.pos + vmath.vector3(math.random() * self.shake, math.random() * self.shake, 0))
+		self.shake = self.shake * 0.9 - 0.1 
+	end
+	
+	m.player_pos = go.get_position()
+	
+	
+	local x1 = self.direction.x
+	local y1 = self.direction.y
+	local norm =  math.sqrt(x1 * x1 + y1 * y1)
+	if norm  == 0 then 
+		x1 = 0
+		y1 = 0
+	else
+		x1 = x1/norm
+		y1 = y1/norm
+	end
+	self.pos= go.get_position()
+	self.pos = self.pos + vmath.vector3(x1,y1,0)*self.speed*dt
+	
+	local x, y, w, h = tilemap.get_bounds("/map#map")
+	m.mapsize.x = x
+	m.mapsize.y = y
+	m.mapsize.z = w
+	m.mapsize.w = h
+	local min_x = x+5  -- Left boundary
+	local max_x = w*16 -5  -- Right boundary (for example)
+	local min_y = y+8  -- Bottom boundary
+	local max_y = h*16-5  -- Top boundary (for example)
+
+	self.pos.x = math.max(min_x, math.min(self.pos.x, max_x))
+	self.pos.y = math.max(min_y, math.min(self.pos.y, max_y))
+	
+	go.set_position(self.pos)
+
+	self.direction.x = 0
+	self.direction.y = 0
+
+	
+end
+
+
+function on_message(self, message_id, message, sender)
+	
+	
+	if message_id == hash("pause") then 
+		msg.post("main:/proxy#"..m.current_collection, "set_time_step", { factor = 0, mode = 1})
+	elseif message_id == hash("play") then
+		msg.post("main:/proxy#"..m.current_collection, "set_time_step", { factor = 1, mode = 1})
+	end
+	if message_id == hash("house_en") then
+		
+		house = true
+	end
+	if message_id == hash("cow_sheep_en") then
+		cow_sheep = true
+	end
+	if message_id == hash("goat") then
+		goat = true
+	end
+	if message_id == hash("tool") then
+		tool = true
+	end
+	--Damage
+	if message_id == hash("trigger_response") then
+		if message.enter and (message.other_group) == hash("damage")then
+			self.health = self.health -1
+			self.shake = 5
+			if self.health <=0 then 
+
+				msg.post(".", "release_input_focus")
+				play_animation(self, "dead")
+				msg.post("main:/script#main", "game_over")
+				
+			end
+			
+			msg.post("main:/gui#game", "hearts",{h = self.health})
+			
+			--play_animation(self, "attackLeft")
+		end
+	end
+
+	--DOORS
+	if message_id == hash("trigger_response") then
+
+		
+		if message.enter and (message.other_id) == hash("/welcome_door")then
+			
+			--  Save the player's position before switching collections
+			-- The current collection name
+			
+			local current_position = go.get_position()
+			current_position.x = current_position.x-5
+			  -- Save the player's current position
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			
+			-- Send message to the main script to switch collections
+			msg.post("main:/script#main", "welcome_enter")
+			
+			
+			
+			
+		elseif 	 message.enter and (message.other_id) == hash("/start_area_return") then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.x = current_position.x+5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			
+			msg.post("main:/script#main", "start_area_return")
+			
+			--self.stored_pos = m.get_position("start_area")
+			
+		elseif 	 message.enter and (message.other_id) == hash("/field_door") then
+			local current_position = go.get_position() 
+			current_position.y = current_position.y-5 -- Save the player's current position
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			
+			msg.post("main:/script#main", "field_enter")
+
+		elseif 	 message.enter and (message.other_id) == hash("/welcomef_return") then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.y = current_position.y+5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			
+			msg.post("main:/script#main", "welcomef_return")
+
+		elseif 	 message.enter and (message.other_id) == hash("/passage_door") then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.y = current_position.y-5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			
+			msg.post("main:/script#main", "passage_enter")
+
+		elseif 	 message.enter and (message.other_id) == hash("/welcomep_return") then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.y = current_position.y+5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			
+			msg.post("main:/script#main", "welcomep_return")
+
+		elseif 	 message.enter and (message.other_id) == hash("/garden_door") then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.x = current_position.x-5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			
+			msg.post("main:/script#main", "garden_enter")
+
+		elseif 	 message.enter and (message.other_id) == hash("/welcomeg_return") then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.x = current_position.x+5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			
+			msg.post("main:/script#main", "welcomeg_return")
+
+		elseif 	 message.enter and (message.other_id) == hash("/chest_room_door") then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.y = current_position.y-5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			msg.post("main:/script#main", "chest_room_enter")
+
+		elseif 	 message.enter and (message.other_id) == hash("/field_return") then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.y = current_position.y+5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			msg.post("main:/script#main", "field_return")
+
+		elseif 	 message.enter and (message.other_id) == hash("/cow_room_door") then
+			 if cow_sheep then
+				local current_position = go.get_position()  -- Save the player's current position
+				current_position.x = current_position.x+5
+				msg.post("main:/script#main", "save_position", { position = current_position })
+				
+				msg.post("main:/script#main", "cow_room_enter")
+			else
+				msg.post("map#passage", "close")
+			end
+		elseif 	 message.enter and (message.other_id) == hash("/passagec_return")  then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.x = current_position.x-5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			msg.post("main:/script#main", "passagec_return")
+
+		elseif 	 message.enter and (message.other_id) == hash("/sheep_room_door") then
+			if cow_sheep then
+				local current_position = go.get_position()  -- Save the player's current position
+				current_position.x = current_position.x+5
+				msg.post("main:/script#main", "save_position", { position = current_position })
+				
+				msg.post("main:/script#main", "sheep_room_enter")
+
+			else
+				msg.post("map#passage", "close")
+			end
+
+		elseif 	 message.enter and (message.other_id) == hash("/passages_return") then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.x = current_position.x-5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			msg.post("main:/script#main", "passages_return")
+			
+		elseif 	 message.enter and (message.other_id) == hash("/house_door") then
+			if house then
+				local current_position = go.get_position()  -- Save the player's current position
+				current_position.x = current_position.x-5
+				msg.post("main:/script#main", "save_position", { position = current_position })
+
+				msg.post("main:/script#main", "house_enter")
+			else
+				msg.post("map#garden", "close")
+			end
+			
+
+		elseif 	 message.enter and (message.other_id) == hash("/garden_return") then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.x = current_position.x+5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			msg.post("main:/script#main", "garden_return")
+
+		elseif 	 message.enter and (message.other_id) == hash("/garden2_door") then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.y = current_position.y-5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			msg.post("main:/script#main", "garden2_enter")
+
+		elseif 	 message.enter and (message.other_id) == hash("/house_return") then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.y = current_position.y+5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			msg.post("main:/script#main", "house_return")
+
+		elseif 	 message.enter and (message.other_id) == hash("/goat_room_door") then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.x = current_position.x+5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			msg.post("main:/script#main", "goat_room_enter")
+
+		elseif 	 message.enter and (message.other_id) == hash("/garden2g_return") then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.x = current_position.x-5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			msg.post("main:/script#main", "garden2g_return")
+
+		elseif 	 message.enter and (message.other_id) == hash("/tool_room_door") then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.y = current_position.y-5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			msg.post("main:/script#main", "tool_room_enter")
+
+		elseif 	 message.enter and (message.other_id) == hash("/garden2t_return") then
+			local current_position = go.get_position()  -- Save the player's current position
+			current_position.y = current_position.y+5
+			msg.post("main:/script#main", "save_position", { position = current_position })
+			msg.post("main:/script#main", "garden2t_return")
+
+		elseif 	 message.enter and (message.other_id) == hash("/boss_door") then
+		
+			if goat and tool then
+				msg.post("main:/script#main", "boss_enter")
+			else
+				msg.post("map#garden2", "close")
+			end
+			
+		end	
+		
+	end
+
+	
+
+end

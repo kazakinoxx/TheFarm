@@ -1,0 +1,100 @@
+-- Enemy AI script
+go.property("speed", 5)
+local m = require("main.script.module")
+
+go.property("player_id", msg.url("player"))  -- Drag player game object to this field
+
+local move_directions = {
+	up = vmath.vector3(0, 1, 0),
+	down = vmath.vector3(0, -1, 0),
+	left = vmath.vector3(-1, 0, 0),
+	right = vmath.vector3(1, 0, 0)
+}
+
+local current_direction = "idle"
+local following = false
+
+local function play_animation(self,anim)
+	-- only play animations which are not already playing
+	if self.anim ~= anim then
+		-- tell the sprite to play the animation
+		sprite.play_flipbook("#sprite", anim)
+
+
+		self.anim = anim
+	end
+end
+function init(self)
+	-- Start with idle animation
+	play_animation(self,hash("enemy3Idle"))
+	self.health = 50
+	self.id = go.get_id()
+	m.save_enemy(self.id)
+	
+	--print(#m.enemies)
+	
+end
+
+function update(self, dt)
+	-- Get the player position
+	local player_position = go.get_position(self.player_id)
+	local enemy_position = go.get_position()
+
+	-- Calculate the direction to the player
+	local direction_to_player = vmath.normalize(player_position - enemy_position)
+
+	-- Determine the direction (up, down, left, right) based on the vector
+	if math.abs(direction_to_player.y) > math.abs(direction_to_player.x) then
+		if direction_to_player.y > 0 then
+			current_direction = "up"
+		else
+			current_direction = "down"
+		end
+	else
+		if direction_to_player.x > 0 then
+			current_direction = "right"
+		else
+			current_direction = "left"
+		end
+	end
+
+	-- If close to player, switch to attack animation, otherwise move towards player
+	if vmath.length(player_position - enemy_position) > 200 then
+		-- Close enough, attack player
+		play_animation(self,hash("enemy3Idle"))
+	else
+		-- Move towards player
+		play_animation(self,hash("enemy3"))
+		local move = move_directions[current_direction] * self.speed * dt
+		go.set_position(enemy_position + move)
+	end
+
+	if self.health <= 0 then
+		m.coins = m.coins +1
+		
+		go.delete()
+		
+	end
+end
+
+function on_message(self, message_id, message)
+	if message_id == hash("trigger_response") 
+	and message.enter and message.other_group == hash("attack") then
+		self.health = self.health - 5
+		
+	end
+
+	if message_id == hash("trigger_response") 
+	and message.enter and message.other_group == hash("special") then
+		
+		self.health = 0
+	
+	end
+	
+end
+
+function final(self)
+	m.delete_enemy(self.id)
+end
+
+

@@ -1,0 +1,14 @@
+function init(self)
+	msg.post("player", "cow_sheep_en")
+	msg.post("/gui#popup", "show_popup")
+	msg.post("gui#popup","text",{text = "Letter:\n the barns are full of monsters, I let the key here next to this letter.\n However I think I dropped the house keys in there."})
+end
+
+function on_message(self, message_id, message,sender)
+	
+	
+	
+end
+function on_input(self, action_id, action)
+	
+end

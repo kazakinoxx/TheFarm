@@ -1,0 +1,74 @@
+script: "/main/script/pause.gui_script"
+fonts {
+  name: "always_on_top"
+  font: "/builtins/fonts/debug/always_on_top.font"
+}
+textures {
+  name: "gui"
+  texture: "/assets/images/player/gui/gui.atlas"
+}
+nodes {
+  position {
+    x: 323.0
+    y: 38.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  type: TYPE_BOX
+  texture: "gui/box1"
+  id: "exit"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 329.0
+    y: 132.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "EXIT GAME"
+  font: "always_on_top"
+  id: "text"
+  inherit_alpha: true
+  text_tracking: 0.5
+}
+nodes {
+  position {
+    x: 320.0
+    y: 180.0
+  }
+  size {
+    x: 640.0
+    y: 360.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_BOX
+  id: "box"
+  inherit_alpha: true
+  alpha: 0.3
+  size_mode: SIZE_MODE_AUTO
+}
+layers {
+  name: "background"
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

@@ -1,0 +1,31 @@
+
+go.property("direction", vmath.vector3())
+function init(self)
+	self.direction = self.direction or vmath.vector3(1,0,0)
+	sprite.play_flipbook("#sprite", "effect2")
+	self.speed = 150
+end
+
+function update(self, dt)
+	local position = go.get_position() 
+	local move = self.direction * self.speed *dt
+	local x, y, w, h = tilemap.get_bounds("/map#map")
+
+	local min_x = position.x  -- Left boundary
+	local max_x = position.x +16  -- Right boundary (for example)
+	local min_y = position.y  -- Bottom boundary
+	local max_y = position.y +16   -- Top boundary (for example)
+
+	if position.x < min_x or position.y <min_y or position.x>max_x or position.y> max_y then
+		go.delete()
+	end
+	go.set_position(position+move)
+end
+
+
+function on_message(self, message_id, message)
+	if message_id == hash("trigger_response") and message.enter then
+		
+		particlefx.play("#bullet_impact")
+	end
+end

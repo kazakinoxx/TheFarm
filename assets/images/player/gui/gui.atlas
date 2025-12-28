@@ -1,0 +1,43 @@
+images {
+  image: "/assets/images/player/gui/box1.png"
+}
+images {
+  image: "/assets/images/player/gui/box2.png"
+}
+images {
+  image: "/assets/images/player/gui/egg.png"
+}
+images {
+  image: "/assets/images/player/gui/health.png"
+}
+images {
+  image: "/assets/images/player/gui/itemBar.png"
+}
+images {
+  image: "/assets/images/player/gui/milk.png"
+}
+images {
+  image: "/assets/images/player/gui/pause1.png"
+}
+images {
+  image: "/assets/images/player/gui/pause2.png"
+}
+images {
+  image: "/assets/images/player/gui/pauseBackground.png"
+}
+images {
+  image: "/assets/images/player/gui/stamina.png"
+}
+images {
+  image: "/assets/images/player/gui/X1.png"
+}
+images {
+  image: "/assets/images/player/gui/X2.png"
+}
+images {
+  image: "/assets/gui/heart.png"
+}
+images {
+  image: "/assets/gui/coin.png"
+}
+extrude_borders: 2

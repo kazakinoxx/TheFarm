@@ -1,0 +1,77 @@
+script: ""
+fonts {
+  name: "always_on_top"
+  font: "/builtins/fonts/debug/always_on_top.font"
+}
+nodes {
+  position {
+    x: 101.0
+    y: 305.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "Congrats, you have just cleared the game\n"
+  ""
+  font: "always_on_top"
+  id: "text"
+  line_break: true
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 306.0
+    y: 305.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "I hope you enjoyed it. \n"
+  ""
+  font: "always_on_top"
+  id: "text1"
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 101.0
+    y: 158.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "assets: credits to the owner -- found online\n"
+  "\n"
+  "\n"
+  ""
+  font: "always_on_top"
+  id: "text2"
+  line_break: true
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 309.0
+    y: 158.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "the game was made on defold\n"
+  "\n"
+  ""
+  font: "always_on_top"
+  id: "text3"
+  line_break: true
+  inherit_alpha: true
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

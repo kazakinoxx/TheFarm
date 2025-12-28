@@ -1,0 +1,30 @@
+function init(self)
+	-- Initially hide the pop-up
+	msg.post(".", "acquire_input_focus")
+	msg.post("#popup", "disable") 
+	
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("text") then
+		gui.set_text(gui.get_node("text"), message.text)
+	end
+	
+	if message_id == hash("show_popup") then
+		msg.post("#", "enable") 
+		msg.post("/player", "pause") -- Pause the game
+	elseif message_id == hash("hide_popup") then
+		msg.post("#", "disable") 
+		msg.post("/player", "play") -- Resume the game
+	end
+end
+
+function on_input(self, action_id, action)
+	if action_id == hash("touch") and action.pressed then
+		local close_button = gui.get_node("x")
+		if gui.pick_node(close_button, action.x, action.y) then
+			
+			msg.post("#", "hide_popup") -- Resume the game
+		end
+	end
+end

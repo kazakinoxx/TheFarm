@@ -1,0 +1,62 @@
+local player_id = nil
+local tilemap_width = 0
+local tilemap_height = 0
+local screen_width = 0
+local screen_height = 0
+local up = false
+
+local m = require "main.script.module"
+
+function init(self)
+	-- Replace with the actual player ID
+	tilemap_width = 16*10 -- Replace with your tilemap width
+	tilemap_height = 16*5 -- Replace with your tilemap height
+
+end
+
+
+
+function update(self, dt)
+	if up then
+		
+		local x, y, w, h = m.mapsize.x , m.mapsize.y , m.mapsize.z , m.mapsize.w
+
+	
+		 tilemap_width = w*16   -- Right boundary (for example)
+		
+		 tilemap_height = h*16  -- Top boundary (for example)
+		
+		local player_pos = m.player_pos
+		local camera_pos = vmath.vector3(player_pos)
+
+		-- Calculate the camera bounds
+		local min_x = 75
+		local max_x = tilemap_width - 75
+		local min_y = 45
+		local max_y = tilemap_height - 45
+
+		-- Clamp the camera position within the bounds
+		camera_pos.x = math.max(min_x, math.min(max_x, camera_pos.x))
+		camera_pos.y = math.max(min_y, math.min(max_y, camera_pos.y))
+		camera_pos.z = 110
+
+		-- Set the camera position
+		go.set_position(camera_pos, "/cam#camera")
+	
+
+		
+	end
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("player") then
+		up = true
+		player_id = go.get_id("player") 
+	end
+	
+
+
+
+end
+
+	

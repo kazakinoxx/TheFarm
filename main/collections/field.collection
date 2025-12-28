@@ -1,0 +1,124 @@
+name: "field"
+instances {
+  id: "player"
+  prototype: "/main/gameObjects/player.go"
+  position {
+    x: 279.0
+    y: 26.0
+    z: 0.8
+  }
+}
+scale_along_z: 0
+embedded_instances {
+  id: "chest_room_door"
+  data: "embedded_components {\n"
+  "  id: \"collisionobject\"\n"
+  "  type: \"collisionobject\"\n"
+  "  data: \"type: COLLISION_OBJECT_TYPE_TRIGGER\\n"
+  "mass: 0.0\\n"
+  "friction: 0.1\\n"
+  "restitution: 0.5\\n"
+  "group: \\\"wall\\\"\\n"
+  "mask: \\\"default\\\"\\n"
+  "embedded_collision_shape {\\n"
+  "  shapes {\\n"
+  "    shape_type: TYPE_BOX\\n"
+  "    position {\\n"
+  "      x: 1.0\\n"
+  "    }\\n"
+  "    rotation {\\n"
+  "    }\\n"
+  "    index: 0\\n"
+  "    count: 3\\n"
+  "  }\\n"
+  "  data: 5.0\\n"
+  "  data: 5.0\\n"
+  "  data: 10.0\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 55.0
+    y: 206.0
+  }
+}
+embedded_instances {
+  id: "welcomef_return"
+  data: "embedded_components {\n"
+  "  id: \"collisionobject\"\n"
+  "  type: \"collisionobject\"\n"
+  "  data: \"type: COLLISION_OBJECT_TYPE_TRIGGER\\n"
+  "mass: 0.0\\n"
+  "friction: 0.1\\n"
+  "restitution: 0.5\\n"
+  "group: \\\"wall\\\"\\n"
+  "mask: \\\"default\\\"\\n"
+  "embedded_collision_shape {\\n"
+  "  shapes {\\n"
+  "    shape_type: TYPE_BOX\\n"
+  "    position {\\n"
+  "      x: 1.0\\n"
+  "      y: -4.0\\n"
+  "    }\\n"
+  "    rotation {\\n"
+  "    }\\n"
+  "    index: 0\\n"
+  "    count: 3\\n"
+  "  }\\n"
+  "  data: 5.0\\n"
+  "  data: 5.0\\n"
+  "  data: 10.0\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 279.0
+    y: 7.0
+  }
+}
+embedded_instances {
+  id: "map"
+  data: "components {\n"
+  "  id: \"map\"\n"
+  "  component: \"/assets/maps/field.tilemap\"\n"
+  "}\n"
+  "components {\n"
+  "  id: \"field\"\n"
+  "  component: \"/main/script/room script/field.script\"\n"
+  "}\n"
+  ""
+}
+embedded_instances {
+  id: "factory"
+  data: "embedded_components {\n"
+  "  id: \"enemy\"\n"
+  "  type: \"factory\"\n"
+  "  data: \"prototype: \\\"/main/gameObjects/enemy3.go\\\"\\n"
+  "\"\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"enemy2\"\n"
+  "  type: \"factory\"\n"
+  "  data: \"prototype: \\\"/main/gameObjects/enemy4.go\\\"\\n"
+  "\"\n"
+  "}\n"
+  ""
+}
+embedded_instances {
+  id: "gui"
+  data: "components {\n"
+  "  id: \"text\"\n"
+  "  component: \"/assets/images/player/gui/text.gui\"\n"
+  "}\n"
+  "components {\n"
+  "  id: \"battle\"\n"
+  "  component: \"/assets/sounds/battle.sound\"\n"
+  "}\n"
+  ""
+  position {
+    x: 289.0
+    y: 61.0
+  }
+}

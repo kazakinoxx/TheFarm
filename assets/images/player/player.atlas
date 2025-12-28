@@ -1,0 +1,212 @@
+animations {
+  id: "walkUp"
+  images {
+    image: "/assets/images/player/imageonline/walk02.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk12.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk32.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk42.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk52.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk62.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+}
+animations {
+  id: "walkLeft"
+  images {
+    image: "/assets/images/player/imageonline/walk44.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk04.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk14.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk34.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk54.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk64.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+}
+animations {
+  id: "walkRight"
+  images {
+    image: "/assets/images/player/imageonline/walk33.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk03.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk13.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk43.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk53.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk63.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+}
+animations {
+  id: "walkDown"
+  images {
+    image: "/assets/images/player/imageonline/walk01.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk11.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk31.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk41.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk51.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/walk61.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+}
+animations {
+  id: "runUp"
+  images {
+    image: "/assets/images/player/imageonline/run02.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/run12.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/run22.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "runDown"
+  images {
+    image: "/assets/images/player/imageonline/run01.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/run11.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/run21.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "runRight"
+  images {
+    image: "/assets/images/player/imageonline/run03.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/run13.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/run23.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "runLeft"
+  images {
+    image: "/assets/images/player/imageonline/run04.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/run14.png"
+  }
+  images {
+    image: "/assets/images/player/imageonline/run24.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "idleUp"
+  images {
+    image: "/assets/images/player/imageonline/idle02.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "idleDown"
+  images {
+    image: "/assets/images/player/imageonline/idle01.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "idleLeft"
+  images {
+    image: "/assets/images/player/imageonline/idle04.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "idleRight"
+  images {
+    image: "/assets/images/player/imageonline/idle03.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "attackUp"
+  images {
+    image: "/assets/images/player/imageonline/attack02.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "attackLeft"
+  images {
+    image: "/assets/images/player/imageonline/attack04.png"
+  }
+  fps: 1
+}
+animations {
+  id: "attackDown"
+  images {
+    image: "/assets/images/player/imageonline/attack01.png"
+  }
+  fps: 1
+}
+animations {
+  id: "attackRight"
+  images {
+    image: "/assets/images/player/imageonline/attack03.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "bullet"
+  images {
+    image: "/assets/images/effect/bullet.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+extrude_borders: 2

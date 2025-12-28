@@ -1,0 +1,38 @@
+animations {
+  id: "effect1"
+  images {
+    image: "/assets/images/effect/PineTools.com_files/row-9-column-7.png"
+  }
+  images {
+    image: "/assets/images/effect/PineTools.com_files/row-9-column-8.png"
+  }
+  images {
+    image: "/assets/images/effect/PineTools.com_files/row-9-column-9.png"
+  }
+  images {
+    image: "/assets/images/effect/PineTools.com_files/row-9-column-10.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "effect2"
+  images {
+    image: "/assets/images/effect/PineTools.com_files/row-10-column-7.png"
+  }
+  images {
+    image: "/assets/images/effect/PineTools.com_files/row-10-column-8.png"
+  }
+  images {
+    image: "/assets/images/effect/PineTools.com_files/row-10-column-8.png"
+  }
+  images {
+    image: "/assets/images/effect/PineTools.com_files/row-10-column-9.png"
+  }
+  images {
+    image: "/assets/images/effect/PineTools.com_files/row-10-column-10.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+extrude_borders: 2

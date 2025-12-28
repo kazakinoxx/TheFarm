@@ -1,0 +1,366 @@
+tile_set: "/assets/maps/map.tilesource"
+layers {
+  id: " herb"
+  z: 0.0
+  cell {
+    x: 0
+    y: 0
+    tile: 80
+  }
+  cell {
+    x: 1
+    y: 0
+    tile: 81
+  }
+  cell {
+    x: 2
+    y: 0
+    tile: 81
+  }
+  cell {
+    x: 3
+    y: 0
+    tile: 81
+  }
+  cell {
+    x: 4
+    y: 0
+    tile: 543
+  }
+  cell {
+    x: 5
+    y: 0
+    tile: 81
+  }
+  cell {
+    x: 6
+    y: 0
+    tile: 81
+  }
+  cell {
+    x: 7
+    y: 0
+    tile: 81
+  }
+  cell {
+    x: 8
+    y: 0
+    tile: 82
+  }
+  cell {
+    x: 0
+    y: 1
+    tile: 40
+  }
+  cell {
+    x: 1
+    y: 1
+    tile: 41
+  }
+  cell {
+    x: 2
+    y: 1
+    tile: 41
+  }
+  cell {
+    x: 3
+    y: 1
+    tile: 41
+  }
+  cell {
+    x: 4
+    y: 1
+    tile: 543
+  }
+  cell {
+    x: 5
+    y: 1
+    tile: 41
+  }
+  cell {
+    x: 6
+    y: 1
+    tile: 41
+  }
+  cell {
+    x: 7
+    y: 1
+    tile: 41
+  }
+  cell {
+    x: 8
+    y: 1
+    tile: 42
+  }
+  cell {
+    x: 0
+    y: 2
+    tile: 40
+  }
+  cell {
+    x: 1
+    y: 2
+    tile: 41
+  }
+  cell {
+    x: 2
+    y: 2
+    tile: 41
+  }
+  cell {
+    x: 3
+    y: 2
+    tile: 41
+  }
+  cell {
+    x: 4
+    y: 2
+    tile: 543
+  }
+  cell {
+    x: 5
+    y: 2
+    tile: 41
+  }
+  cell {
+    x: 6
+    y: 2
+    tile: 41
+  }
+  cell {
+    x: 7
+    y: 2
+    tile: 41
+  }
+  cell {
+    x: 8
+    y: 2
+    tile: 42
+  }
+  cell {
+    x: 0
+    y: 3
+    tile: 543
+  }
+  cell {
+    x: 1
+    y: 3
+    tile: 543
+  }
+  cell {
+    x: 2
+    y: 3
+    tile: 543
+  }
+  cell {
+    x: 3
+    y: 3
+    tile: 543
+  }
+  cell {
+    x: 4
+    y: 3
+    tile: 543
+  }
+  cell {
+    x: 5
+    y: 3
+    tile: 543
+  }
+  cell {
+    x: 6
+    y: 3
+    tile: 543
+  }
+  cell {
+    x: 7
+    y: 3
+    tile: 543
+  }
+  cell {
+    x: 8
+    y: 3
+    tile: 543
+  }
+  cell {
+    x: 0
+    y: 4
+    tile: 40
+  }
+  cell {
+    x: 1
+    y: 4
+    tile: 41
+  }
+  cell {
+    x: 2
+    y: 4
+    tile: 41
+  }
+  cell {
+    x: 3
+    y: 4
+    tile: 543
+  }
+  cell {
+    x: 4
+    y: 4
+    tile: 543
+  }
+  cell {
+    x: 5
+    y: 4
+    tile: 543
+  }
+  cell {
+    x: 6
+    y: 4
+    tile: 41
+  }
+  cell {
+    x: 7
+    y: 4
+    tile: 41
+  }
+  cell {
+    x: 8
+    y: 4
+    tile: 42
+  }
+  cell {
+    x: 0
+    y: 5
+    tile: 40
+  }
+  cell {
+    x: 1
+    y: 5
+    tile: 41
+  }
+  cell {
+    x: 2
+    y: 5
+    tile: 41
+  }
+  cell {
+    x: 3
+    y: 5
+    tile: 543
+  }
+  cell {
+    x: 4
+    y: 5
+    tile: 543
+  }
+  cell {
+    x: 5
+    y: 5
+    tile: 543
+  }
+  cell {
+    x: 6
+    y: 5
+    tile: 41
+  }
+  cell {
+    x: 7
+    y: 5
+    tile: 41
+  }
+  cell {
+    x: 8
+    y: 5
+    tile: 42
+  }
+  cell {
+    x: 0
+    y: 6
+    tile: 40
+  }
+  cell {
+    x: 1
+    y: 6
+    tile: 41
+  }
+  cell {
+    x: 2
+    y: 6
+    tile: 41
+  }
+  cell {
+    x: 3
+    y: 6
+    tile: 41
+  }
+  cell {
+    x: 4
+    y: 6
+    tile: 543
+  }
+  cell {
+    x: 5
+    y: 6
+    tile: 41
+  }
+  cell {
+    x: 6
+    y: 6
+    tile: 41
+  }
+  cell {
+    x: 7
+    y: 6
+    tile: 41
+  }
+  cell {
+    x: 8
+    y: 6
+    tile: 42
+  }
+  cell {
+    x: 0
+    y: 7
+    tile: 0
+  }
+  cell {
+    x: 1
+    y: 7
+    tile: 1
+  }
+  cell {
+    x: 2
+    y: 7
+    tile: 1
+  }
+  cell {
+    x: 3
+    y: 7
+    tile: 1
+  }
+  cell {
+    x: 4
+    y: 7
+    tile: 543
+  }
+  cell {
+    x: 5
+    y: 7
+    tile: 1
+  }
+  cell {
+    x: 6
+    y: 7
+    tile: 1
+  }
+  cell {
+    x: 7
+    y: 7
+    tile: 1
+  }
+  cell {
+    x: 8
+    y: 7
+    tile: 2
+  }
+}
+material: "/builtins/materials/tile_map.material"

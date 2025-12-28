@@ -1,0 +1,86 @@
+name: "sheep_room"
+instances {
+  id: "player"
+  prototype: "/main/gameObjects/player.go"
+  position {
+    x: 279.0
+    y: 238.0
+    z: 0.7
+  }
+}
+scale_along_z: 0
+embedded_instances {
+  id: "passages_return"
+  data: "embedded_components {\n"
+  "  id: \"collisionobject\"\n"
+  "  type: \"collisionobject\"\n"
+  "  data: \"type: COLLISION_OBJECT_TYPE_TRIGGER\\n"
+  "mass: 0.0\\n"
+  "friction: 0.1\\n"
+  "restitution: 0.5\\n"
+  "group: \\\"wall\\\"\\n"
+  "mask: \\\"default\\\"\\n"
+  "embedded_collision_shape {\\n"
+  "  shapes {\\n"
+  "    shape_type: TYPE_BOX\\n"
+  "    position {\\n"
+  "      x: 88.0\\n"
+  "      y: 150.0\\n"
+  "    }\\n"
+  "    rotation {\\n"
+  "    }\\n"
+  "    index: 0\\n"
+  "    count: 3\\n"
+  "  }\\n"
+  "  data: 5.0\\n"
+  "  data: 12.5\\n"
+  "  data: 10.0\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 216.0
+    y: 74.0
+  }
+}
+embedded_instances {
+  id: "map"
+  data: "components {\n"
+  "  id: \"map\"\n"
+  "  component: \"/assets/maps/sheep_room.tilemap\"\n"
+  "}\n"
+  "components {\n"
+  "  id: \"sheep_room\"\n"
+  "  component: \"/main/script/room script/sheep_room.script\"\n"
+  "}\n"
+  ""
+}
+embedded_instances {
+  id: "gui"
+  data: "components {\n"
+  "  id: \"popup\"\n"
+  "  component: \"/assets/images/player/gui/popup.gui\"\n"
+  "}\n"
+  "components {\n"
+  "  id: \"battle2\"\n"
+  "  component: \"/assets/sounds/battle2.sound\"\n"
+  "}\n"
+  ""
+}
+embedded_instances {
+  id: "factory"
+  data: "embedded_components {\n"
+  "  id: \"enemy\"\n"
+  "  type: \"factory\"\n"
+  "  data: \"prototype: \\\"/main/gameObjects/enemy3.go\\\"\\n"
+  "\"\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"enemy2\"\n"
+  "  type: \"factory\"\n"
+  "  data: \"prototype: \\\"/main/gameObjects/enemy4.go\\\"\\n"
+  "\"\n"
+  "}\n"
+  ""
+}

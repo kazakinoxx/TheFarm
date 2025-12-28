@@ -1,0 +1,13 @@
+local m = require("main.script.module")
+
+function init(self)
+	print(m.f)
+	msg.post("gui#text", "text",{text = "press WASD to move\n'esc' to pause"})
+	if m.f then
+		msg.post("gui2", "show_popup")
+		msg.post("gui2","text",{text = "Dear Zack,\nYou have been assigned your first mission.\nWe have received several complaints about this farm. Neighbors have reported that some of their animals and crops have been infested or killed, and there are rumors suggesting that this farm might be the source.\nBest of luck on your first mission!\nDo not forget to grab some donuts on your way back.\nChief Erik"})
+		
+	end
+	m.f = false
+end
+
